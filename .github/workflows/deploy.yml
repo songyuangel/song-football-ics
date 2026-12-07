@@ -37,6 +37,12 @@ jobs:
           JUHE_API_KEY: ${{ secrets.JUHE_API_KEY }}
         run: python main.py
 
+      - name: Upload files for debugging
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-files
+          path: public/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

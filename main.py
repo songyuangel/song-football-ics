@@ -36,26 +36,30 @@ def team_file_id(league: str, team: str) -> str:
     return hashlib.md5(f"{league}|{team}".encode()).hexdigest()
 
 
-def build_event(match: dict, league: str) -> Event:
+def build_event(match: dict, date_str: str, league: str) -> Event:
+    # 拼接日期和时间并转为时区时间
     dtstart = TZ.localize(
-        datetime.strptime(f"{match['date']} {match['time_start']}", "%Y-%m-%d %H:%M")
+        datetime.strptime(f"{date_str} {match['time_start']}", "%Y-%m-%d %H:%M")
     )
-    finished = "完赛" in match.get("status_text", "") or match.get("status") == "3"
+    
+    # 状态判断："3" 代表完赛
+    is_finished = match.get("status") == "3" or "完赛" in match.get("status_text", "")
 
     ev = Event()
-    ev.add("uid", stable_uid(league, match["date"], match["team1"], match["team2"]))
+    ev.add("uid", stable_uid(league, date_str, match["team1"], match["team2"]))
     ev.add("dtstart", dtstart)
     ev.add("dtend", dtstart + timedelta(hours=2))
-    ev.add("location", match.get("location", ""))
 
-    if finished:
+    if is_finished:
         s1 = match.get("team1_score", "")
         s2 = match.get("team2_score", "")
+        # 完赛显示比分，例如：尤文图斯 4-0 乌迪内斯
         ev.add("summary", f"{match['team1']} {s1}-{s2} {match['team2']}")
-        ev.add("description", f"{LEAGUES[league]} · 已完赛")
+        ev.add("description", f"{LEAGUES[league]} · {match.get('match_stage', '')} · 已完赛")
     else:
+        # 未开赛不显示比分
         ev.add("summary", f"{match['team1']} vs {match['team2']}")
-        ev.add("description", f"{LEAGUES[league]} · {match.get('status_text', '未开赛')}")
+        ev.add("description", f"{LEAGUES[league]} · {match.get('match_stage', '')} · 未开赛")
 
     return ev
 
@@ -68,6 +72,7 @@ def main():
     league_index = []
 
     for league_code, league_name in LEAGUES.items():
+        print(f"\n========== 开始处理 {league_name} ==========")
         resp = requests.get(
             API_URL,
             params={"key": API_KEY, "type": league_code},
@@ -77,19 +82,31 @@ def main():
         data = resp.json()
 
         if data.get("error_code") != 0:
-            raise RuntimeError(f"{league_name} 接口返回错误：{data.get('reason')}")
+            print(f"❌ {league_name} 接口返回错误：{data.get('reason')}")
+            continue
 
-        # ✅ 关键修正：字段名是 "matchs"（扁平列表），不是 "matches"
-        matches_flat = data["result"]["matchs"]
+        matchs = data.get("result", {}).get("matchs", [])
+        print(f"✅ 成功获取 {len(matchs)} 个比赛日的数据")
 
         team_events: dict[str, list[Event]] = {}
 
-        for match in matches_flat:
-            # 防御性检查：确保必要的字段存在
-            if not all(k in match for k in ("date", "time_start", "team1", "team2")):
+        # ✅ 第一层循环：遍历比赛日
+        for day_group in matchs:
+            date_str = day_group.get("date")
+            if not date_str:
                 continue
-            for team in (match["team1"], match["team2"]):
-                team_events.setdefault(team, []).append(build_event(match, league_code))
+            
+            # ✅ 第二层循环：遍历当天的具体比赛
+            for match in day_group.get("list", []):
+                # 检查必要字段是否存在
+                if not all(k in match for k in ("time_start", "team1", "team2")):
+                    continue
+                
+                ev = build_event(match, date_str, league_code)
+                
+                # 为交战的双方都生成事件记录
+                for team in (match["team1"], match["team2"]):
+                    team_events.setdefault(team, []).append(ev)
 
         teams = []
         for team_name, events in sorted(team_events.items()):
@@ -108,7 +125,9 @@ def main():
             teams.append({"id": file_id, "name": team_name, "file": f"ics/{filename}"})
 
         league_index.append({"id": league_code, "name": league_name, "teams": teams})
-        time.sleep(1)  # 避免请求过快，6 个联赛间隔 1 秒完全在免费额度内
+        print(f"✅ {league_name} 处理完成，共生成 {len(teams)} 支球队的赛程。")
+        
+        time.sleep(1)  # 避免请求过快
 
     (PUBLIC_DIR / "teams.json").write_text(
         json.dumps({"leagues": league_index}, ensure_ascii=False, indent=2),
@@ -118,8 +137,8 @@ def main():
     template = Path("templates/index.html").read_text(encoding="utf-8")
     (PUBLIC_DIR / "index.html").write_text(template, encoding="utf-8")
 
-    print(f"完成：{len(league_index)} 个联赛，"
-          f"{sum(len(l['teams']) for l in league_index)} 支球队")
+    total_teams = sum(len(l['teams']) for l in league_index)
+    print(f"\n🎉 全部完成：共 {len(league_index)} 个联赛，{total_teams} 支球队。")
 
 
 if __name__ == "__main__":
