@@ -79,15 +79,15 @@ def main():
         if data.get("error_code") != 0:
             raise RuntimeError(f"{league_name} 接口返回错误：{data.get('reason')}")
 
-        matches_flat = []
-        for day_group in data["result"]["matches"]:
-            for match in day_group["list"]:
-                match["date"] = day_group["date"]
-                matches_flat.append(match)
+        # ✅ 关键修正：字段名是 "matchs"（扁平列表），不是 "matches"
+        matches_flat = data["result"]["matchs"]
 
         team_events: dict[str, list[Event]] = {}
 
         for match in matches_flat:
+            # 防御性检查：确保必要的字段存在
+            if not all(k in match for k in ("date", "time_start", "team1", "team2")):
+                continue
             for team in (match["team1"], match["team2"]):
                 team_events.setdefault(team, []).append(build_event(match, league_code))
 
@@ -108,7 +108,7 @@ def main():
             teams.append({"id": file_id, "name": team_name, "file": f"ics/{filename}"})
 
         league_index.append({"id": league_code, "name": league_name, "teams": teams})
-        time.sleep(1)
+        time.sleep(1)  # 避免请求过快，6 个联赛间隔 1 秒完全在免费额度内
 
     (PUBLIC_DIR / "teams.json").write_text(
         json.dumps({"leagues": league_index}, ensure_ascii=False, indent=2),
