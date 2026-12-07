@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>球队赛程订阅</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1c1c1e; }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  .sub { color: #636366; font-size: 0.9rem; margin-bottom: 24px; }
+  select, input, button { font-size: 1rem; padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d1d6; width: 100%; box-sizing: border-box; }
+  input { margin-bottom: 10px; }
+  select { margin-bottom: 16px; }
+  button { background: #007aff; color: #fff; border: none; cursor: pointer; margin-top: 8px; }
+  button:active { opacity: 0.7; }
+  .card { background: #f2f2f7; border-radius: 12px; padding: 16px; margin-top: 20px; display: none; }
+  .card.show { display: block; }
+  .link-row { display: flex; gap: 8px; margin-top: 8px; }
+  .link-row input { font-size: 0.8rem; flex: 1; }
+  .hint { font-size: 0.78rem; color: #636366; margin-top: 10px; line-height: 1.5; }
+  .empty { color: #8e8e93; text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+
+<h1>⚽ 球队赛程订阅</h1>
+<p class="sub">选择球队，生成日历订阅地址。数据每日自动更新，赛果会同步到日历中。</p>
+
+<input type="text" id="search" placeholder="搜索球队名称…">
+
+<select id="teamSelect">
+  <option value="">— 选择联赛与球队 —</option>
+</select>
+
+<div class="card" id="card">
+  <div id="selectedName" style="font-weight:600; margin-bottom:12px;"></div>
+  <label style="font-size:0.85rem; color:#636366;">订阅地址（https）</label>
+  <div class="link-row">
+    <input id="httpsLink" readonly>
+    <button onclick="copyLink('httpsLink')">复制</button>
+  </div>
+  <label style="font-size:0.85rem; color:#636366; margin-top:12px; display:block;">在 iPhone 上直接订阅（webcal）</label>
+  <div class="link-row">
+    <input id="webcalLink" readonly>
+    <button onclick="copyLink('webcalLink')">复制</button>
+  </div>
+  <p class="hint">
+    复制 webcal 链接，在 Safari 中粘贴打开，系统会提示添加到“日历”。<br>
+    也可以手动粘贴 https 链接到：设置 → 日历 → 账户 → 添加账户 → 其他 → 添加已订阅的日历。
+  </p>
+</div>
+
+<p class="empty" id="empty">加载中…</p>
+
+<script>
+const PAGE_BASE = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
+
+let allTeams = [];
+
+fetch("teams.json")
+  .then(r => r.json())
+  .then(data => {
+    data.leagues.forEach(league => {
+      league.teams.forEach(team => {
+        allTeams.push({ league: league.name, leagueId: league.id, ...team });
+      });
+    });
+    render();
+  })
+  .catch(() => {
+    document.getElementById("empty").textContent = "数据加载失败，请稍后刷新。";
+  });
+
+function render() {
+  const keyword = document.getElementById("search").value.trim().toLowerCase();
+  const select = document.getElementById("teamSelect");
+  select.innerHTML = '<option value="">— 选择联赛与球队 —</option>';
+
+  const filtered = allTeams.filter(t =>
+    !keyword || t.name.toLowerCase().includes(keyword) || t.league.toLowerCase().includes(keyword)
+  );
+
+  if (!filtered.length) {
+    document.getElementById("empty").style.display = "block";
+    document.getElementById("empty").textContent = "没有匹配的球队。";
+    return;
+  }
+  document.getElementById("empty").style.display = "none";
+
+  const groups = {};
+  filtered.forEach(t => {
+    const key = t.league;
+    (groups[key] = groups[key] || []).push(t);
+  });
+
+  Object.entries(groups).forEach(([leagueName, teams]) => {
+    const og = document.createElement("optgroup");
+    og.label = leagueName;
+    teams.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t.file;
+      opt.textContent = t.name;
+      opt.dataset.name = t.name;
+      og.appendChild(opt);
+    });
+    select.appendChild(og);
+  });
+}
+
+document.getElementById("search").addEventListener("input", render);
+
+document.getElementById("teamSelect").addEventListener("change", function () {
+  const file = this.value;
+  const card = document.getElementById("card");
+  if (!file) { card.classList.remove("show"); return; }
+
+  const opt = this.selectedOptions[0];
+  const httpsUrl = PAGE_BASE + file;
+  const webcalUrl = "webcal://" + httpsUrl.replace(/^https?:\/\//, "");
+
+  document.getElementById("selectedName").textContent = opt.dataset.name;
+  document.getElementById("httpsLink").value = httpsUrl;
+  document.getElementById("webcalLink").value = webcalUrl;
+  card.classList.add("show");
+});
+
+function copyLink(id) {
+  const el = document.getElementById(id);
+  el.select();
+  el.setSelectionRange(0, 99999);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(el.value);
+  } else {
+    document.execCommand("copy");
+  }
+}
+</script>
+
+</body>
+</html>
