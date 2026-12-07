@@ -134,8 +134,12 @@ def main():
         encoding="utf-8",
     )
 
-    template = Path("templates/index.html").read_text(encoding="utf-8")
-    (PUBLIC_DIR / "index.html").write_text(template, encoding="utf-8")
+    # template = Path("templates/index.html").read_text(encoding="utf-8")
+    # (PUBLIC_DIR / "index.html").write_text(template, encoding="utf-8")
+
+    for item in Path("templates").iterdir():
+        if item.is_file():
+            shutil.copy(item, PUBLIC_DIR / item.name)
 
     total_teams = sum(len(l['teams']) for l in league_index)
     print(f"\n🎉 全部完成：共 {len(league_index)} 个联赛，{total_teams} 支球队。")

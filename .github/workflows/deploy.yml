@@ -2,8 +2,14 @@ name: Update Fixtures ICS
 
 on:
   schedule:
-    - cron: "0 2 * * *"          # 每天 UTC 02:00（北京时间 10:00）
-  workflow_dispatch:               # 允许手动触发
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      skip_fetch:
+        description: '跳过 API 抓取（仅用 templates 里的缓存数据部署）'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -32,21 +38,25 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate fixtures
+      # 场景 A：跳过 API，直接把 templates 全部复制到 public
+      - name: Generate from Templates (Skip API)
+        if: ${{ github.event.inputs.skip_fetch == 'true' }}
+        run: |
+          mkdir -p public
+          cp -r templates/* public/
+          echo "已跳过 API，直接使用 templates 目录内容部署。"
+
+      # 场景 B：正常抓取 API
+      - name: Generate fixtures (with API)
+        if: ${{ github.event.inputs.skip_fetch != 'true' }}
         env:
           JUHE_API_KEY: ${{ secrets.JUHE_API_KEY }}
         run: python main.py
 
-      - name: Upload files for debugging
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-files
-          path: public/
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "public"          # 只部署 public/，源码和 CI 配置不会暴露
+          path: "public"
 
       - name: Deploy to GitHub Pages
         id: deployment

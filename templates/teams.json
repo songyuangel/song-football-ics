@@ -1,0 +1,575 @@
+{
+  "leagues": [
+    {
+      "id": "yingchao",
+      "name": "英超",
+      "teams": [
+        {
+          "id": "9bcd02b6b2ec3305222665789657a6a8",
+          "name": "伊普斯维奇",
+          "file": "ics/9bcd02b6b2ec3305222665789657a6a8.ics"
+        },
+        {
+          "id": "2873f06fb56fb5aa60fac0dbeecbd189",
+          "name": "伯恩茅斯",
+          "file": "ics/2873f06fb56fb5aa60fac0dbeecbd189.ics"
+        },
+        {
+          "id": "285099e316225e67a412af4f62a4e6b8",
+          "name": "切尔西",
+          "file": "ics/285099e316225e67a412af4f62a4e6b8.ics"
+        },
+        {
+          "id": "28f9a94f7b8e51a28e20d619c08a888a",
+          "name": "利兹联",
+          "file": "ics/28f9a94f7b8e51a28e20d619c08a888a.ics"
+        },
+        {
+          "id": "0f607fe0d95bafe05641f6be80be9705",
+          "name": "利物浦",
+          "file": "ics/0f607fe0d95bafe05641f6be80be9705.ics"
+        },
+        {
+          "id": "696000e20d85df4c223b52b09d557a1b",
+          "name": "埃弗顿",
+          "file": "ics/696000e20d85df4c223b52b09d557a1b.ics"
+        },
+        {
+          "id": "bf4740408fa06beca1e0317db0087672",
+          "name": "富勒姆",
+          "file": "ics/bf4740408fa06beca1e0317db0087672.ics"
+        },
+        {
+          "id": "036456b7d659bfe42d916c2cadc074ff",
+          "name": "布伦特福德",
+          "file": "ics/036456b7d659bfe42d916c2cadc074ff.ics"
+        },
+        {
+          "id": "8df6f60d30d8e27b96dd82208466b419",
+          "name": "布莱顿",
+          "file": "ics/8df6f60d30d8e27b96dd82208466b419.ics"
+        },
+        {
+          "id": "5ded029f30cd277372c59d1390f5fc24",
+          "name": "托特纳姆热刺",
+          "file": "ics/5ded029f30cd277372c59d1390f5fc24.ics"
+        },
+        {
+          "id": "5308dad37b3b598fbf0d7881944c5d36",
+          "name": "曼彻斯特城",
+          "file": "ics/5308dad37b3b598fbf0d7881944c5d36.ics"
+        },
+        {
+          "id": "f327d5a65f69f1204070060876318397",
+          "name": "曼彻斯特联",
+          "file": "ics/f327d5a65f69f1204070060876318397.ics"
+        },
+        {
+          "id": "4ad23dc308a88e824a2b21ea8f36a6b3",
+          "name": "桑德兰",
+          "file": "ics/4ad23dc308a88e824a2b21ea8f36a6b3.ics"
+        },
+        {
+          "id": "618ee9235cd0afd27163f5483406539f",
+          "name": "水晶宫",
+          "file": "ics/618ee9235cd0afd27163f5483406539f.ics"
+        },
+        {
+          "id": "87554bd02456c1d26f34e8750e9d6456",
+          "name": "纽卡斯尔联",
+          "file": "ics/87554bd02456c1d26f34e8750e9d6456.ics"
+        },
+        {
+          "id": "d8a13f83c892b933257d69244d27f396",
+          "name": "考文垂",
+          "file": "ics/d8a13f83c892b933257d69244d27f396.ics"
+        },
+        {
+          "id": "35338ce9627834541265be79d660b66b",
+          "name": "诺丁汉森林",
+          "file": "ics/35338ce9627834541265be79d660b66b.ics"
+        },
+        {
+          "id": "02b59ccbdd396edb25ff6352ab2d82a6",
+          "name": "阿斯顿维拉",
+          "file": "ics/02b59ccbdd396edb25ff6352ab2d82a6.ics"
+        },
+        {
+          "id": "d03afbf846ff30020aefc06433956aa6",
+          "name": "阿森纳",
+          "file": "ics/d03afbf846ff30020aefc06433956aa6.ics"
+        }
+      ]
+    },
+    {
+      "id": "xijia",
+      "name": "西甲",
+      "teams": [
+        {
+          "id": "bd9e748b79385eba8f2b18fdaa0801eb",
+          "name": "埃尔切",
+          "file": "ics/bd9e748b79385eba8f2b18fdaa0801eb.ics"
+        },
+        {
+          "id": "73069c3668c938ed4c2a3f1ed3fc16b4",
+          "name": "塞尔塔",
+          "file": "ics/73069c3668c938ed4c2a3f1ed3fc16b4.ics"
+        },
+        {
+          "id": "e867116bf5a72602447276575cecc08f",
+          "name": "塞维利亚",
+          "file": "ics/e867116bf5a72602447276575cecc08f.ics"
+        },
+        {
+          "id": "fb11dad5ab9b66c2d8485fa932601a31",
+          "name": "奥萨苏纳",
+          "file": "ics/fb11dad5ab9b66c2d8485fa932601a31.ics"
+        },
+        {
+          "id": "cc579a60c737c9fcceb6ada759316f01",
+          "name": "巴列卡诺",
+          "file": "ics/cc579a60c737c9fcceb6ada759316f01.ics"
+        },
+        {
+          "id": "9e1e65d806bfb5880240e1144f376f69",
+          "name": "巴塞罗那",
+          "file": "ics/9e1e65d806bfb5880240e1144f376f69.ics"
+        },
+        {
+          "id": "4045f4a7574d3b6fedafa85d3978866d",
+          "name": "比利亚雷亚尔",
+          "file": "ics/4045f4a7574d3b6fedafa85d3978866d.ics"
+        },
+        {
+          "id": "99295cdbc33d031c66c89a4e7f9c8261",
+          "name": "毕尔巴鄂竞技",
+          "file": "ics/99295cdbc33d031c66c89a4e7f9c8261.ics"
+        },
+        {
+          "id": "9171518ae84c521b27631023816338ae",
+          "name": "瓦伦西亚",
+          "file": "ics/9171518ae84c521b27631023816338ae.ics"
+        },
+        {
+          "id": "1abcaa27342973653675aeddfd85040f",
+          "name": "皇家社会",
+          "file": "ics/1abcaa27342973653675aeddfd85040f.ics"
+        },
+        {
+          "id": "eaf83adb362859c7f14b833cae5fe4a6",
+          "name": "皇家贝蒂斯",
+          "file": "ics/eaf83adb362859c7f14b833cae5fe4a6.ics"
+        },
+        {
+          "id": "265e1129c6353388403c751d25254133",
+          "name": "皇家马德里",
+          "file": "ics/265e1129c6353388403c751d25254133.ics"
+        },
+        {
+          "id": "0ef231c0eb2f372634af4c2010b93d8a",
+          "name": "莱万特",
+          "file": "ics/0ef231c0eb2f372634af4c2010b93d8a.ics"
+        },
+        {
+          "id": "c0c568abae8f7aa5ec19756bf6391755",
+          "name": "赫塔菲",
+          "file": "ics/c0c568abae8f7aa5ec19756bf6391755.ics"
+        },
+        {
+          "id": "6129c34014a59f3b7164b728bbc1328b",
+          "name": "阿拉维斯",
+          "file": "ics/6129c34014a59f3b7164b728bbc1328b.ics"
+        },
+        {
+          "id": "ced1cd4222ff41a1ebccca50c0115532",
+          "name": "马德里竞技",
+          "file": "ics/ced1cd4222ff41a1ebccca50c0115532.ics"
+        },
+        {
+          "id": "20f7bc3e0dec3a727129837cd6d8c56d",
+          "name": "马拉加",
+          "file": "ics/20f7bc3e0dec3a727129837cd6d8c56d.ics"
+        }
+      ]
+    },
+    {
+      "id": "dejia",
+      "name": "德甲",
+      "teams": [
+        {
+          "id": "ba78529e3b2ae4b0b529a31bfca25f4a",
+          "name": "RB莱比锡",
+          "file": "ics/ba78529e3b2ae4b0b529a31bfca25f4a.ics"
+        },
+        {
+          "id": "906ad7d5cb8131ba70692d6a98a84824",
+          "name": "云达不莱梅",
+          "file": "ics/906ad7d5cb8131ba70692d6a98a84824.ics"
+        },
+        {
+          "id": "00bfbd551d4777207ed7eea13cd72e2b",
+          "name": "勒沃库森",
+          "file": "ics/00bfbd551d4777207ed7eea13cd72e2b.ics"
+        },
+        {
+          "id": "3df642c3885ec4ba69c29505c977c09b",
+          "name": "多特蒙德",
+          "file": "ics/3df642c3885ec4ba69c29505c977c09b.ics"
+        },
+        {
+          "id": "43efefbad7a4bbb32ebf80e7ee25cf89",
+          "name": "奥格斯堡",
+          "file": "ics/43efefbad7a4bbb32ebf80e7ee25cf89.ics"
+        },
+        {
+          "id": "3b1e188535d9b283eced0878be22d839",
+          "name": "帕德博恩",
+          "file": "ics/3b1e188535d9b283eced0878be22d839.ics"
+        },
+        {
+          "id": "f6f6d0a6269bf7b911887e13a1ed7827",
+          "name": "弗赖堡",
+          "file": "ics/f6f6d0a6269bf7b911887e13a1ed7827.ics"
+        },
+        {
+          "id": "1444079bc57e3901befe0879cf541136",
+          "name": "拜仁慕尼黑",
+          "file": "ics/1444079bc57e3901befe0879cf541136.ics"
+        },
+        {
+          "id": "f6cd25ca1dc4f8ee958ed4a6bba1c6a0",
+          "name": "斯图加特",
+          "file": "ics/f6cd25ca1dc4f8ee958ed4a6bba1c6a0.ics"
+        },
+        {
+          "id": "3bbec4f4ccda787f7b49e10e2f55f663",
+          "name": "柏林联合",
+          "file": "ics/3bbec4f4ccda787f7b49e10e2f55f663.ics"
+        },
+        {
+          "id": "95b958907b7a1a911b293e77643ed2f6",
+          "name": "汉堡",
+          "file": "ics/95b958907b7a1a911b293e77643ed2f6.ics"
+        },
+        {
+          "id": "b533df5d3bcde4cf82e7974b8656ce30",
+          "name": "沙尔克04",
+          "file": "ics/b533df5d3bcde4cf82e7974b8656ce30.ics"
+        },
+        {
+          "id": "fa52495fe34926434e94dc229fee1fd0",
+          "name": "法兰克福",
+          "file": "ics/fa52495fe34926434e94dc229fee1fd0.ics"
+        },
+        {
+          "id": "9220470476ed2614a72d746bfb82b9fd",
+          "name": "科隆",
+          "file": "ics/9220470476ed2614a72d746bfb82b9fd.ics"
+        },
+        {
+          "id": "61cffc7caa04ae275de60875d2d1af7f",
+          "name": "美因茨",
+          "file": "ics/61cffc7caa04ae275de60875d2d1af7f.ics"
+        },
+        {
+          "id": "dd6f8d8ab8be374cfc9b384029a3db78",
+          "name": "艾禾斯堡",
+          "file": "ics/dd6f8d8ab8be374cfc9b384029a3db78.ics"
+        },
+        {
+          "id": "d644b329f226ca8c91d7a71e1ceb2565",
+          "name": "门兴格拉德巴赫",
+          "file": "ics/d644b329f226ca8c91d7a71e1ceb2565.ics"
+        },
+        {
+          "id": "d05ed6108b4481e7bae97c5c78a1df35",
+          "name": "霍芬海姆",
+          "file": "ics/d05ed6108b4481e7bae97c5c78a1df35.ics"
+        }
+      ]
+    },
+    {
+      "id": "yijia",
+      "name": "意甲",
+      "teams": [
+        {
+          "id": "3b512d72944582bb5a944a61429aabf4",
+          "name": "AC米兰",
+          "file": "ics/3b512d72944582bb5a944a61429aabf4.ics"
+        },
+        {
+          "id": "275b4bf4b943968517775c43b49397be",
+          "name": "乌迪内斯",
+          "file": "ics/275b4bf4b943968517775c43b49397be.ics"
+        },
+        {
+          "id": "aecb546d4d844eab5704330b4c67c919",
+          "name": "亚特兰大",
+          "file": "ics/aecb546d4d844eab5704330b4c67c919.ics"
+        },
+        {
+          "id": "2226d991a15f932ce9e675636ea2778d",
+          "name": "佛罗伦萨",
+          "file": "ics/2226d991a15f932ce9e675636ea2778d.ics"
+        },
+        {
+          "id": "660fb61b24fb75205be2dad02460cae7",
+          "name": "博洛尼亚",
+          "file": "ics/660fb61b24fb75205be2dad02460cae7.ics"
+        },
+        {
+          "id": "bfb338fef3b813dcfbaa6a9b830622c3",
+          "name": "卡利亚里",
+          "file": "ics/bfb338fef3b813dcfbaa6a9b830622c3.ics"
+        },
+        {
+          "id": "cd3cd41ce7796c59b0447e84bd1a3c64",
+          "name": "国际米兰",
+          "file": "ics/cd3cd41ce7796c59b0447e84bd1a3c64.ics"
+        },
+        {
+          "id": "caf308b0287104a8a560e142443ebada",
+          "name": "威尼斯",
+          "file": "ics/caf308b0287104a8a560e142443ebada.ics"
+        },
+        {
+          "id": "ca92b91992ad24facb4c3d1c39331b5a",
+          "name": "尤文图斯",
+          "file": "ics/ca92b91992ad24facb4c3d1c39331b5a.ics"
+        },
+        {
+          "id": "b4c9cea99480444c2f38343092e7a247",
+          "name": "帕尔马",
+          "file": "ics/b4c9cea99480444c2f38343092e7a247.ics"
+        },
+        {
+          "id": "578a2a595d29ef2d73ed80ab1ef630ce",
+          "name": "弗罗西诺内",
+          "file": "ics/578a2a595d29ef2d73ed80ab1ef630ce.ics"
+        },
+        {
+          "id": "f5c4d5596bb6c6cbbe0cec25218e78f8",
+          "name": "拉齐奥",
+          "file": "ics/f5c4d5596bb6c6cbbe0cec25218e78f8.ics"
+        },
+        {
+          "id": "f64afb64d98524d12307155dbf3954a3",
+          "name": "热那亚",
+          "file": "ics/f64afb64d98524d12307155dbf3954a3.ics"
+        },
+        {
+          "id": "f393c8a5fa3514644bfc088947d4a888",
+          "name": "科莫",
+          "file": "ics/f393c8a5fa3514644bfc088947d4a888.ics"
+        },
+        {
+          "id": "93547e3e7eba68e9b89b7ac33ae28fa8",
+          "name": "罗马",
+          "file": "ics/93547e3e7eba68e9b89b7ac33ae28fa8.ics"
+        },
+        {
+          "id": "19f806ccb650c3f7a58d286ff0196b36",
+          "name": "莱切",
+          "file": "ics/19f806ccb650c3f7a58d286ff0196b36.ics"
+        },
+        {
+          "id": "14b8743f4979b4b925563dbcace44f6b",
+          "name": "萨索洛",
+          "file": "ics/14b8743f4979b4b925563dbcace44f6b.ics"
+        },
+        {
+          "id": "e0300ccceab7a55e11c5274d8915259d",
+          "name": "那不勒斯",
+          "file": "ics/e0300ccceab7a55e11c5274d8915259d.ics"
+        },
+        {
+          "id": "5c4a1c8110547d1e63bf3d294aed66af",
+          "name": "都灵",
+          "file": "ics/5c4a1c8110547d1e63bf3d294aed66af.ics"
+        }
+      ]
+    },
+    {
+      "id": "fajia",
+      "name": "法甲",
+      "teams": [
+        {
+          "id": "4679cbfbe60175b17083212645546f81",
+          "name": "勒芒",
+          "file": "ics/4679cbfbe60175b17083212645546f81.ics"
+        },
+        {
+          "id": "467b5c3496ea2b700c94b8a138ba4795",
+          "name": "勒阿弗尔",
+          "file": "ics/467b5c3496ea2b700c94b8a138ba4795.ics"
+        },
+        {
+          "id": "f509bcf9025168304d1becc5f6d7dcb3",
+          "name": "图卢兹",
+          "file": "ics/f509bcf9025168304d1becc5f6d7dcb3.ics"
+        },
+        {
+          "id": "43df3c1c3a35a1a884466cae06117e95",
+          "name": "尼斯",
+          "file": "ics/43df3c1c3a35a1a884466cae06117e95.ics"
+        },
+        {
+          "id": "f8260ad269b9010fac39ba0bcd734199",
+          "name": "巴黎FC",
+          "file": "ics/f8260ad269b9010fac39ba0bcd734199.ics"
+        },
+        {
+          "id": "29847399f59f60c440f2f226099434f4",
+          "name": "巴黎圣日耳曼",
+          "file": "ics/29847399f59f60c440f2f226099434f4.ics"
+        },
+        {
+          "id": "3ba3b370ce9e8589ec41172f6e972171",
+          "name": "布雷斯特",
+          "file": "ics/3ba3b370ce9e8589ec41172f6e972171.ics"
+        },
+        {
+          "id": "7b537c67088f2dade3d506e5093ab79b",
+          "name": "摩纳哥",
+          "file": "ics/7b537c67088f2dade3d506e5093ab79b.ics"
+        },
+        {
+          "id": "8bcb76b61841a97d29f561c26c526202",
+          "name": "斯特拉斯堡",
+          "file": "ics/8bcb76b61841a97d29f561c26c526202.ics"
+        },
+        {
+          "id": "70fe26ac390c16b6573ffddd6592d526",
+          "name": "昂热",
+          "file": "ics/70fe26ac390c16b6573ffddd6592d526.ics"
+        },
+        {
+          "id": "85934f577c7ea40c54282a69b776645c",
+          "name": "朗斯",
+          "file": "ics/85934f577c7ea40c54282a69b776645c.ics"
+        },
+        {
+          "id": "2320a82f82432d2d1efc730a1b644f67",
+          "name": "欧塞尔",
+          "file": "ics/2320a82f82432d2d1efc730a1b644f67.ics"
+        },
+        {
+          "id": "4f8d6fa1f5a93c1671cbc9f72568c814",
+          "name": "洛里昂",
+          "file": "ics/4f8d6fa1f5a93c1671cbc9f72568c814.ics"
+        },
+        {
+          "id": "fde3c8f54365982155bee9ca291d36ea",
+          "name": "特鲁瓦",
+          "file": "ics/fde3c8f54365982155bee9ca291d36ea.ics"
+        },
+        {
+          "id": "f3aa06bee61ead2f9cc18f5986009d1a",
+          "name": "里尔",
+          "file": "ics/f3aa06bee61ead2f9cc18f5986009d1a.ics"
+        },
+        {
+          "id": "b6adace27fa96facbac461398e3017c0",
+          "name": "里昂",
+          "file": "ics/b6adace27fa96facbac461398e3017c0.ics"
+        },
+        {
+          "id": "57d98d4faa2c38113075aca731faaf06",
+          "name": "雷恩",
+          "file": "ics/57d98d4faa2c38113075aca731faaf06.ics"
+        },
+        {
+          "id": "dfae9e4cb48d287033d5e3eecba9bef6",
+          "name": "马赛",
+          "file": "ics/dfae9e4cb48d287033d5e3eecba9bef6.ics"
+        }
+      ]
+    },
+    {
+      "id": "zhongchao",
+      "name": "中超",
+      "teams": [
+        {
+          "id": "5ed79774a75c75f25d7e0e7bcc0c99b7",
+          "name": "上海海港",
+          "file": "ics/5ed79774a75c75f25d7e0e7bcc0c99b7.ics"
+        },
+        {
+          "id": "9cf8aa77d9b70c562117a6a33b5e3afc",
+          "name": "上海申花",
+          "file": "ics/9cf8aa77d9b70c562117a6a33b5e3afc.ics"
+        },
+        {
+          "id": "f417e382fc8b1e61b8e7b1a1d0983bf8",
+          "name": "云南玉昆",
+          "file": "ics/f417e382fc8b1e61b8e7b1a1d0983bf8.ics"
+        },
+        {
+          "id": "362ba8cb812ecf671ecf2d46b4f0c191",
+          "name": "北京国安",
+          "file": "ics/362ba8cb812ecf671ecf2d46b4f0c191.ics"
+        },
+        {
+          "id": "e915fa469219c639849803370710cb2e",
+          "name": "大连英博海发",
+          "file": "ics/e915fa469219c639849803370710cb2e.ics"
+        },
+        {
+          "id": "5d48ff69824cb0251c638397310a157d",
+          "name": "天津津门虎",
+          "file": "ics/5d48ff69824cb0251c638397310a157d.ics"
+        },
+        {
+          "id": "dfa2ab89c9dc9ac6c1f1174424b0a34a",
+          "name": "山东泰山",
+          "file": "ics/dfa2ab89c9dc9ac6c1f1174424b0a34a.ics"
+        },
+        {
+          "id": "a7c6abd4d0d6af53736d51aa1da23457",
+          "name": "成都蓉城",
+          "file": "ics/a7c6abd4d0d6af53736d51aa1da23457.ics"
+        },
+        {
+          "id": "f4104a2b77d7e536de17c2a78de1e06c",
+          "name": "武汉三镇",
+          "file": "ics/f4104a2b77d7e536de17c2a78de1e06c.ics"
+        },
+        {
+          "id": "5e9fe8c85a5f1871b07b1e7ca3089a71",
+          "name": "河南队",
+          "file": "ics/5e9fe8c85a5f1871b07b1e7ca3089a71.ics"
+        },
+        {
+          "id": "72ec07e53065ddb38bfd866b17e4074c",
+          "name": "浙江俱乐部绿城",
+          "file": "ics/72ec07e53065ddb38bfd866b17e4074c.ics"
+        },
+        {
+          "id": "5fc906ea466e2458117c6c6b753f9355",
+          "name": "深圳新鹏城",
+          "file": "ics/5fc906ea466e2458117c6c6b753f9355.ics"
+        },
+        {
+          "id": "1d3b87b2824832601e37563276514f44",
+          "name": "辽宁铁人农商银行",
+          "file": "ics/1d3b87b2824832601e37563276514f44.ics"
+        },
+        {
+          "id": "61e8817a1f806e05396745ce8300baa3",
+          "name": "重庆铜梁龙",
+          "file": "ics/61e8817a1f806e05396745ce8300baa3.ics"
+        },
+        {
+          "id": "e2016f0f574c1026cb32a89654907f42",
+          "name": "青岛海牛",
+          "file": "ics/e2016f0f574c1026cb32a89654907f42.ics"
+        },
+        {
+          "id": "cd48e941183de8b69ad8e108839705d7",
+          "name": "青岛西海岸",
+          "file": "ics/cd48e941183de8b69ad8e108839705d7.ics"
+        }
+      ]
+    }
+  ]
+}
