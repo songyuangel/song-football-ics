@@ -51,6 +51,7 @@ jobs:
         if: ${{ github.event.inputs.skip_fetch != 'true' }}
         env:
           JUHE_API_KEY: ${{ secrets.JUHE_API_KEY }}
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
         run: python main.py
 
       - name: Upload Pages artifact
