@@ -2,7 +2,7 @@ name: Update Fixtures ICS
 
 on:
   schedule:
-    - cron: "2 12 * * *"
+    - cron: "12 13 * * *"
   workflow_dispatch:
     inputs:
       skip_fetch:
