@@ -1,0 +1,23 @@
+name: Keep Repository Active
+
+on:
+  schedule:
+    - cron: "32 12 1 * *" # 每月 1 号自动执行
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Keepalive
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git commit --allow-empty -m "chore: keepalive [skip ci]"
+          git push
