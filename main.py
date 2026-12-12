@@ -12,7 +12,7 @@ from icalendar import Calendar, Event
 API_BASE = "https://api.goal-api.com/v1"
 API_KEY = os.environ["GOAL_API_KEY"]
 
-# 你确认的真实联赛 ID
+# 你确认的真实联赛 ID（已修正中超 ID）
 LEAGUES = {
     "cmr77dvkr005nrx06lp7rvp49": "英超",
     "cmr77dvnt006nrx063v3w622e": "西甲",
@@ -26,43 +26,22 @@ PUBLIC_DIR = Path("public")
 ICS_DIR = PUBLIC_DIR / "ics"
 
 
-def team_file_id(league_id: str, team_name: str) -> str:
-    """生成稳定的文件名 MD5，避免中文字符和特殊字符"""
-    return hashlib.md5(f"{league_id}|{team_name}".encode()).hexdigest()
+def team_file_id(team_id: str) -> str:
+    """使用 Goal API 的球队 ID 生成稳定短哈希，作为文件名"""
+    return hashlib.md5(team_id.encode()).hexdigest()
 
 
-def build_event(match: dict, league_name: str) -> Event:
-    """将 Goal API 的 JSON 数据转换为 ICS Event 对象"""
-    # Goal API 提供标准的 UTC 时间，如 "2026-11-30T19:45:00.000Z"
-    dtstart = datetime.fromisoformat(match["kickoffUtc"].replace("Z", "+00:00"))
-    
-    # 状态判断
-    is_finished = match.get("matchStatus") == "FINISHED"
-
-    ev = Event()
-    # 使用 Goal API 唯一的比赛 ID 作为 UID，保证日历同步的稳定性
-    ev.add("uid", match["id"] + "@goal-api")
-    ev.add("dtstart", dtstart)
-    ev.add("dtend", dtstart + timedelta(hours=2))
-    
-    stadium = match.get("matchStadium", "")
-    if stadium:
-        ev.add("location", stadium)
-
-    home_team = match["homeTeamName"]
-    away_team = match["awayTeamName"]
-
-    if is_finished:
-        s1 = match.get("homeTeamScore", "")
-        s2 = match.get("awayTeamScore", "")
-        ev.add("summary", f"{home_team} {s1}-{s2} {away_team}")
-        ev.add("description", f"{league_name} · 已完赛")
-    else:
-        ev.add("summary", f"{home_team} vs {away_team}")
-        round_info = f"第 {match.get('matchRound')} 轮 · " if match.get('matchRound') else ""
-        ev.add("description", f"{league_name} · {round_info}未开赛")
-
-    return ev
+def fetch_api(endpoint: str, params: dict = None) -> dict:
+    """封装 API 请求，带日志输出和异常处理"""
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    url = f"{API_BASE}{endpoint}"
+    try:
+        resp = requests.get(url, headers=headers, params=params, timeout=30)
+        resp.raise_for_status()
+        return resp.json()
+    except Exception as e:
+        print(f"❌ API 请求失败: {endpoint} | 错误: {e}")
+        return None
 
 
 def main():
@@ -71,104 +50,139 @@ def main():
         shutil.rmtree(ICS_DIR)
     ICS_DIR.mkdir(parents=True, exist_ok=True)
 
+    # 时间范围：前 120 天到后 120 天，足以覆盖当前赛季
+    now_utc = datetime.now(timezone.utc)
+    date_from = (now_utc - timedelta(days=120)).strftime("%Y-%m-%d")
+    date_to = (now_utc + timedelta(days=120)).strftime("%Y-%m-%d")
+    print(f"📅 数据时间范围: {date_from} 至 {date_to}\n")
+
     league_index = []
 
-    # 配置查询时间范围：过去 7 天到未来 30 天
-    now_utc = datetime.now(timezone.utc)
-    date_from = (now_utc - timedelta(days=7)).strftime("%Y-%m-%d")
-    date_to = (now_utc + timedelta(days=30)).strftime("%Y-%m-%d")
-
-    headers = {
-        "Authorization": f"Bearer {API_KEY}",
-        "Content-Type": "application/json"
-    }
-
     for league_id, league_name in LEAGUES.items():
-        print(f"\n========== 开始处理 {league_name} ==========")
-        print(f"时间范围: {date_from} 至 {date_to}")
+        print(f"========== 正在处理联赛: {league_name} ==========")
         
-        matches_flat = []
-        offset = 0
-        
-        # 完整遍历所有分页
-        while True:
-            url = f"{API_BASE}/leagues/{league_id}/fixtures"
-            params = {
-                "from": date_from,
-                "to": date_to,
-                "offset": offset,
-                "limit": 100  # 每次拉取 100 条
-            }
+        # 1. 获取联赛下的球队列表
+        data = fetch_api(f"/leagues/{league_id}/teams")
+        if not data or not data.get("success"):
+            print(f"❌ 获取 [{league_name}] 球队列表失败，跳过该联赛。\n")
+            continue
             
-            try:
-                resp = requests.get(url, headers=headers, params=params, timeout=30)
-                resp.raise_for_status()
-                data = resp.json()
-            except Exception as e:
-                print(f"❌ {league_name} 请求失败: {e}")
-                break
-                
-            if not data.get("success"):
-                print(f"❌ {league_name} 接口返回错误: {data}")
-                break
-                
-            batch_matches = data.get("data", [])
-            matches_flat.extend(batch_matches)
-            
-            pagination = data.get("pagination", {})
-            has_more = pagination.get("hasMore", False)
-            
-            print(f"  -> 已拉取 {len(batch_matches)} 场 (当前总进度: {offset + len(batch_matches)} / {pagination.get('total', '?')})")
-            
-            if has_more:
-                offset += 100
-                time.sleep(1)  # 避免请求过快触发限流
-            else:
-                break
-                
-        print(f"✅ {league_name} 数据拉取完毕，共 {len(matches_flat)} 场比赛")
+        teams_data = data.get("data", [])
+        print(f"✅ [{league_name}] 成功获取 {len(teams_data)} 支球队，开始逐队拉取赛程...")
 
-        team_events: dict[str, list[Event]] = {}
+        league_teams_json = []
 
-        # 按球队分组比赛
-        for match in matches_flat:
-            try:
-                ev = build_event(match, league_name)
-            except Exception as e:
-                print(f"⚠️ 解析比赛数据失败，跳过: {match.get('id')}, 错误: {e}")
+        for team in teams_data:
+            team_id = team["id"]
+            team_name = team["name"]
+            file_id = team_file_id(team_id)
+            
+            print(f"  ⏳ 正在拉取 [{team_name}] 的赛程...")
+            
+            # 2. 获取球队赛程 (支持分页)
+            matches = []
+            offset = 0
+            while True:
+                params = {
+                    "from": date_from,
+                    "to": date_to,
+                    "offset": offset,
+                    "limit": 100
+                }
+                match_data = fetch_api(f"/teams/{team_id}/fixtures", params)
+                if not match_data or not match_data.get("success"):
+                    break
+                    
+                batch = match_data.get("data", [])
+                matches.extend(batch)
+                
+                pagination = match_data.get("pagination", {})
+                if pagination.get("hasMore"):
+                    offset += 100
+                    time.sleep(0.5)  # 控制频率，防止限流
+                else:
+                    break
+
+            if not matches:
+                print(f"  ⚠️ [{team_name}] 在此时间段内没有比赛数据。")
                 continue
                 
-            home = match.get("homeTeamName")
-            away = match.get("awayTeamName")
-            
-            if home:
-                team_events.setdefault(home, []).append(ev)
-            if away:
-                team_events.setdefault(away, []).append(ev)
+            print(f"  ✅ [{team_name}] 获取到 {len(matches)} 场比赛，开始生成数据文件...")
 
-        # 生成每支球队的 ICS 文件
-        teams = []
-        for team_name, events in sorted(team_events.items()):
+            # 3. 生成 ICS 和 TXT 文件
             cal = Calendar()
-            cal.add("prodid", "-//Goal API Fixtures//CN")
+            cal.add("prodid", "-//Goal API Team Fixtures//CN")
             cal.add("version", "2.0")
             cal.add("x-wr-calname", f"{team_name} 赛程")
             cal.add("x-wr-timezone", "Asia/Shanghai")
 
-            # 按时间排序，避免日历里顺序错乱
-            events.sort(key=lambda e: e['dtstart'].dt)
-            for ev in events:
-                cal.add_component(ev)
+            txt_lines = [f"# {team_name} 赛程数据 ({date_from} 至 {date_to})\n"]
+            txt_lines.append(f"{'比赛时间 (UTC)':<20} | {'赛事名称':<15} | {'状态':<6} | {'主队':<15} | {'比分':<5} | {'客队':<15} | {'场地'}")
+            txt_lines.append("-" * 120)
 
-            file_id = team_file_id(league_id, team_name)
-            filename = f"{file_id}.ics"
-            (ICS_DIR / filename).write_bytes(cal.to_ical())
-            teams.append({"id": file_id, "name": team_name, "file": f"ics/{filename}"})
+            # 按时间排序
+            matches.sort(key=lambda x: x.get("kickoffUtc", ""))
 
-        league_index.append({"id": league_id, "name": league_name, "teams": teams})
-        print(f"✅ {league_name} 处理完成，共生成 {len(teams)} 支球队的日历。")
+            for match in matches:
+                try:
+                    # 提取比赛信息
+                    dtstart = datetime.fromisoformat(match["kickoffUtc"].replace("Z", "+00:00"))
+                    is_finished = match.get("matchStatus") == "FINISHED"
+                    stadium = match.get("matchStadium") or ""
+                    home = match["homeTeamName"]
+                    away = match["awayTeamName"]
+                    # 获取具体的赛事名称（包含杯赛）
+                    comp_name = match.get("leagueName", "未知赛事")
+                    
+                    # 构建 ICS Event
+                    ev = Event()
+                    ev.add("uid", match["id"] + "@goal-api")
+                    ev.add("dtstart", dtstart)
+                    ev.add("dtend", dtstart + timedelta(hours=2))
+                    if stadium:
+                        ev.add("location", stadium)
 
-    # 写入前端需要的 teams.json
+                    if is_finished:
+                        s1 = match.get("homeTeamScore", "")
+                        s2 = match.get("awayTeamScore", "")
+                        # 在标题前加上赛事名称缩写，如：[英超] 阿森纳 2-1 切尔西
+                        ev.add("summary", f"[{comp_name}] {home} {s1}-{s2} {away}")
+                        ev.add("description", f"赛事: {comp_name}\n状态: 已完赛\n场地: {stadium}")
+                        
+                        # 写入 TXT
+                        txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {comp_name:<15} | {'已完赛':<6} | {home:<15} | {s1}-{s2:<3} | {away:<15} | {stadium}")
+                    else:
+                        ev.add("summary", f"[{comp_name}] {home} vs {away}")
+                        ev.add("description", f"赛事: {comp_name}\n状态: 未开赛\n场地: {stadium}")
+                        
+                        # 写入 TXT
+                        txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {comp_name:<15} | {'未开赛':<6} | {home:<15} | {'-':<5} | {away:<15} | {stadium}")
+                        
+                    cal.add_component(ev)
+                except Exception as e:
+                    print(f"    ⚠️ 解析比赛数据出错 {match.get('id')}: {e}")
+
+            # 写入文件
+            (ICS_DIR / f"{file_id}.ics").write_bytes(cal.to_ical())
+            (ICS_DIR / f"{file_id}.txt").write_text("\n".join(txt_lines), encoding="utf-8")
+
+            league_teams_json.append({
+                "id": team_id, 
+                "name": team_name, 
+                "file": f"ics/{file_id}.ics",
+                "txt": f"ics/{file_id}.txt"  # 暴露 TXT 文件链接
+            })
+            
+            time.sleep(0.3) # 球队间的短暂休眠
+
+        league_index.append({
+            "id": league_id, 
+            "name": league_name, 
+            "teams": league_teams_json
+        })
+        print(f"✅ [{league_name}] 处理完成，共生成 {len(league_teams_json)} 支球队的数据文件。\n")
+
+    # 4. 写入前端需要的 teams.json
     (PUBLIC_DIR / "teams.json").write_text(
         json.dumps({"leagues": league_index}, ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -182,7 +196,7 @@ def main():
         print("⚠️ 找不到 templates/index.html，跳过复制。")
 
     total_teams = sum(len(l['teams']) for l in league_index)
-    print(f"\n🎉 全部完成：共 {len(league_index)} 个联赛，{total_teams} 支球队。")
+    print(f"🎉 全部完成：共 {len(league_index)} 个联赛，{total_teams} 支球队的数据已生成。")
 
 
 if __name__ == "__main__":
