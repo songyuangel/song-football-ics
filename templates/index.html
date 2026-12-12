@@ -48,40 +48,43 @@
   .wechat-guide {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.85); z-index: 9999;
-    display: none; flex-direction: column; align-items: flex-end;
-    padding-top: 20px; padding-right: 20px; box-sizing: border-box;
+    display: none;
   }
-  .wechat-guide.show { display: flex; }
-  
-  /* 调整了动画，让其向右上方弹跳 */
+  .wechat-guide.show { display: block; }
+
+  /* 使用绝对定位固定在右上角 */
   .wechat-arrow {
-    width: 120px; height: 120px; margin-right: 10px;
+    position: absolute; top: 20px; right: 20px;
+    width: 110px; height: 110px;
     animation: bounceArrow 0.8s infinite alternate;
   }
   @keyframes bounceArrow {
     from { transform: translate(0, 0); }
     to { transform: translate(15px, -15px); }
   }
-  
+
   .wechat-text {
-    color: #fff; font-size: 1.2rem; font-weight: 600; text-align: right;
-    margin-top: 10px; margin-right: 20px; line-height: 1.6;
-    background: rgba(255,255,255,0.1); padding: 15px 20px; border-radius: 12px;
+    position: absolute; top: 130px; right: 20px;
+    color: #fff; font-size: 1.15rem; font-weight: 600; text-align: right;
+    line-height: 1.6; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   }
   .wechat-text span { color: #ffd60a; }
-  .wechat-close { margin-top: 30px; margin-right: 20px; background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 0.9rem; }
+  
+  .wechat-close {
+    position: absolute; top: 210px; right: 20px;
+    background: #333; color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 0.9rem; border: none; cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
 <!-- 微信/QQ内置浏览器引导层 -->
 <div class="wechat-guide" id="wechatGuide">
-  <!-- 已修正：指向右上角的SVG箭头 -->
   <svg class="wechat-arrow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- 曲线：从左下方向右上方弯曲 -->
-    <path d="M 20 80 Q 80 80 75 25" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <!-- 箭头头部：画在终点 (75, 25) 处 -->
-    <path d="M 60 25 L 75 25 L 75 40" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 曲线：从底部弯曲指向右上角 -->
+    <path d="M 10 90 Q 85 90 85 25" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 箭头头部：实心三角形，彻底解决渲染丢失问题 -->
+    <polygon points="75,25 85,10 95,25" fill="#ffd60a" />
   </svg>
   
   <div class="wechat-text">
