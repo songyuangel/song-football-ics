@@ -19,7 +19,7 @@ LEAGUES = {
     "cmr77dvgm0002rx06rt2uqxii": "德甲",
     "cmr77dvpd006yrx06zig7907g": "意甲",
     "cmr77dvqg007crx06q1kaceyo": "法甲",
-    "cmu74hgaaof26qu07f4kfz3m0": "中超",
+    "cmr77dvlv0067rx06potai161": "中超",
 }
 
 PUBLIC_DIR = Path("public")
