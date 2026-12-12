@@ -109,16 +109,18 @@ def main():
                 
             print(f"  ✅ [{team_name}] 获取到 {len(matches)} 场比赛，开始生成数据文件...")
 
-            # 3. 生成 ICS 和 TXT 文件
+            # 3. 生成 ICS 文件
             cal = Calendar()
             cal.add("prodid", "-//Goal API Team Fixtures//CN")
             cal.add("version", "2.0")
             cal.add("x-wr-calname", f"{team_name} 赛程")
             cal.add("x-wr-timezone", "Asia/Shanghai")
 
-            txt_lines = [f"# {team_name} 赛程数据 ({date_from} 至 {date_to})\n"]
-            txt_lines.append(f"{'比赛时间 (UTC)':<20} | {'赛事名称':<15} | {'状态':<6} | {'主队':<15} | {'比分':<5} | {'客队':<15} | {'场地'}")
-            txt_lines.append("-" * 120)
+            # --- 暂时注释掉 TXT 生成逻辑 ---
+            # txt_lines = [f"# {team_name} 赛程数据 ({date_from} 至 {date_to})\n"]
+            # txt_lines.append(f"{'比赛时间 (UTC)':<20} | {'对阵双方及比分':<35} | {'状态':<6} | {'赛事名称':<20} | {'场地'}")
+            # txt_lines.append("-" * 120)
+            # -----------------------------
 
             # 按时间排序
             matches.sort(key=lambda x: x.get("kickoffUtc", ""))
@@ -145,32 +147,42 @@ def main():
                     if is_finished:
                         s1 = match.get("homeTeamScore", "")
                         s2 = match.get("awayTeamScore", "")
-                        # 在标题前加上赛事名称缩写，如：[英超] 阿森纳 2-1 切尔西
-                        ev.add("summary", f"[{comp_name}] {home} {s1}-{s2} {away}")
-                        ev.add("description", f"赛事: {comp_name}\n状态: 已完赛\n场地: {stadium}")
+                        # 标题格式：主队 比分 客队 [赛事名称]
+                        match_title = f"{home} {s1}-{s2} {away} [{comp_name}]"
+                        ev.add("summary", match_title)
+                        ev.add("description", f"状态: 已完赛\n场地: {stadium}\n赛事: {comp_name}")
                         
-                        # 写入 TXT
-                        txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {comp_name:<15} | {'已完赛':<6} | {home:<15} | {s1}-{s2:<3} | {away:<15} | {stadium}")
+                        # --- 暂时注释掉 TXT 记录 ---
+                        # txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {home + ' ' + s1 + '-' + s2 + ' ' + away:<35} | {'已完赛':<6} | {comp_name:<20} | {stadium}")
+                        # ---------------------------
                     else:
-                        ev.add("summary", f"[{comp_name}] {home} vs {away}")
-                        ev.add("description", f"赛事: {comp_name}\n状态: 未开赛\n场地: {stadium}")
+                        # 标题格式：主队 vs 客队 [赛事名称]
+                        match_title = f"{home} vs {away} [{comp_name}]"
+                        ev.add("summary", match_title)
+                        ev.add("description", f"状态: 未开赛\n场地: {stadium}\n赛事: {comp_name}")
                         
-                        # 写入 TXT
-                        txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {comp_name:<15} | {'未开赛':<6} | {home:<15} | {'-':<5} | {away:<15} | {stadium}")
+                        # --- 暂时注释掉 TXT 记录 ---
+                        # txt_lines.append(f"{dtstart.strftime('%Y-%m-%d %H:%M'):<20} | {home + ' vs ' + away:<35} | {'未开赛':<6} | {comp_name:<20} | {stadium}")
+                        # ---------------------------
                         
                     cal.add_component(ev)
                 except Exception as e:
                     print(f"    ⚠️ 解析比赛数据出错 {match.get('id')}: {e}")
 
-            # 写入文件
+            # 写入 ICS 文件
             (ICS_DIR / f"{file_id}.ics").write_bytes(cal.to_ical())
-            (ICS_DIR / f"{file_id}.txt").write_text("\n".join(txt_lines), encoding="utf-8")
+            
+            # --- 暂时注释掉写入 TXT 文件 ---
+            # (ICS_DIR / f"{file_id}.txt").write_text("\n".join(txt_lines), encoding="utf-8")
+            # -----------------------------
 
             league_teams_json.append({
                 "id": team_id, 
                 "name": team_name, 
-                "file": f"ics/{file_id}.ics",
-                "txt": f"ics/{file_id}.txt"  # 暴露 TXT 文件链接
+                "file": f"ics/{file_id}.ics"
+                # --- 暂时注释掉 TXT 字段 ---
+                # "txt": f"ics/{file_id}.txt"
+                # ---------------------------
             })
             
             time.sleep(0.3) # 球队间的短暂休眠
