@@ -52,14 +52,17 @@
     padding-top: 20px; padding-right: 20px; box-sizing: border-box;
   }
   .wechat-guide.show { display: flex; }
+  
+  /* 调整了动画，让其向右上方弹跳 */
   .wechat-arrow {
     width: 120px; height: 120px; margin-right: 10px;
-    animation: bounceArrow 1s infinite alternate;
+    animation: bounceArrow 0.8s infinite alternate;
   }
   @keyframes bounceArrow {
-    from { transform: translateY(0); }
-    to { transform: translateY(-15px); }
+    from { transform: translate(0, 0); }
+    to { transform: translate(15px, -15px); }
   }
+  
   .wechat-text {
     color: #fff; font-size: 1.2rem; font-weight: 600; text-align: right;
     margin-top: 10px; margin-right: 20px; line-height: 1.6;
@@ -73,11 +76,14 @@
 
 <!-- 微信/QQ内置浏览器引导层 -->
 <div class="wechat-guide" id="wechatGuide">
-  <!-- 指向右上角的SVG箭头 -->
+  <!-- 已修正：指向右上角的SVG箭头 -->
   <svg class="wechat-arrow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M80 80 Q 80 20 30 20" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M30 20 L 45 10 M30 20 L 45 30" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 曲线：从左下方向右上方弯曲 -->
+    <path d="M 20 80 Q 80 80 75 25" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 箭头头部：画在终点 (75, 25) 处 -->
+    <path d="M 60 25 L 75 25 L 75 40" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
+  
   <div class="wechat-text">
     请点击右上角 <b>···</b><br>
     选择 <span>“在浏览器打开”</span>
